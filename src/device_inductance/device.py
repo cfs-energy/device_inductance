@@ -11,7 +11,6 @@ from cfsem import (
 )
 from numpy.typing import NDArray
 from omas import ODS
-from pytest import approx
 from shapely import Point, Polygon
 
 from device_inductance import model_reduction
@@ -314,8 +313,10 @@ class DeviceInductance:
             zgrid = np.linspace(zmin, zmax, nz)  # [m]
             # Check that the grid exactly matches the spec
             dr, dz = self.dxgrid
-            assert rgrid[1] - rgrid[0] == approx(dr, rel=1e-8)
-            assert zgrid[1] - zgrid[0] == approx(dz, rel=1e-8)
+            # atol=1e-12 matches pytest.approx's default absolute tolerance, which this
+            # check used before; numpy's default atol (1e-8) would dominate rtol * dr here.
+            assert np.isclose(rgrid[1] - rgrid[0], dr, rtol=1e-8, atol=1e-12)
+            assert np.isclose(zgrid[1] - zgrid[0], dz, rtol=1e-8, atol=1e-12)
 
             rmesh, zmesh = np.meshgrid(rgrid, zgrid, indexing="ij")  # [m]
         else:

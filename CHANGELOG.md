@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.2 - 2026-12-04
+
+### Changed
+
+* Replace `pytest.approx` with `numpy.isclose` in the library's internal consistency checks, with tolerances matching the previous checks.
+* Move pytest from a runtime dependency to the dev dependency group, so installing device_inductance no longer constrains a project's pytest version.
+
 ## 3.3.1 - 2026-10-05
 
 ### Changed
