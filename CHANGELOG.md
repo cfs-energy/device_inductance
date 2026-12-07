@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.2 - 2026-12-07
+
+### Changed
+
+* Move pytest to dev deps
+
 ## 3.3.1 - 2026-10-05
 
 ### Changed
