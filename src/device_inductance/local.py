@@ -276,7 +276,7 @@ def _allocate_current_irregular(
 
     # Current density from current
     jtor_per_amp = itor_per_amp / (dr * dz)
-    assert  np.isclose(np.sum(jtor_per_amp), total_turns / (dr * dz), rtol=1e-6, atol=1e-6)
+    assert np.isclose(np.sum(jtor_per_amp), total_turns / (dr * dz), rtol=1e-6, atol=1e-6)
 
     return jtor_per_amp
 
