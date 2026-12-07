@@ -10,7 +10,6 @@ from itertools import chain
 import numpy as np
 from interpn import MulticubicRegular
 from numpy.typing import NDArray
-from pytest import approx
 from scipy.optimize import fsolve
 from shapely import GeometryCollection, MultiPolygon, Polygon
 
@@ -228,7 +227,7 @@ def _allocate_current_irregular(
             # Add contribution to this grid cell from this filament
             itor_per_amp[i] += n * overlap_area / fp.area
 
-    assert np.sum(itor_per_amp) == approx(total_turns, rel=1e-6, abs=1e-6)
+    assert np.sum(itor_per_amp) == np.isclose(total_turns, rtol=1e-6, atol=1e-6)
     itor_per_amp = itor_per_amp.reshape(rmesh.shape)
 
     # Shift the centroid of the current map to match the centroid of the filaments
@@ -277,7 +276,7 @@ def _allocate_current_irregular(
 
     # Current density from current
     jtor_per_amp = itor_per_amp / (dr * dz)
-    assert np.sum(jtor_per_amp) == approx(total_turns / (dr * dz), rel=1e-6, abs=1e-6)
+    assert np.sum(jtor_per_amp) == np.isclose(total_turns / (dr * dz), rtol=1e-6, atol=1e-6)
 
     return jtor_per_amp
 

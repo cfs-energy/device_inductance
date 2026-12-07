@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.3.2 - 2026-12-07
+
+### Changed
+
+* Move pytest to dev deps
+* Widen python version compat
+* Test on python 3.15
+
 ## 3.3.1 - 2026-10-05
 
 ### Changed

@@ -1,9 +1,9 @@
 [project]
 name = "device_inductance"
-version = "3.3.1"
+version = "3.3.2"
 description = "Tokamak core inductance matrices and flux tables"
 authors = [{ name = "Commonwealth Fusion Systems", email = "jlogan@cfs.energy" }]
-requires-python = ">=3.10, <3.15"
+requires-python = ">=3.10"
 readme = "./README.md"
 license = "MIT OR Apache-2.0"
 license-files = ["LICEN[CS]E*"]
@@ -28,11 +28,11 @@ dependencies = [
     "rich>=14.0.0,<15",
     "interpn[pydantic]>=0.8,<0.12",
     "cfsem>=5,<15",
-    "pytest~=9.0.2",
 ]
 
 [dependency-groups]
 dev = [
+    "pytest~=9.0.2",
     "pytest-cov==7.1.0",
     "ruff==0.15.12",
     "ty==0.0.34",
