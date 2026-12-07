@@ -227,7 +227,7 @@ def _allocate_current_irregular(
             # Add contribution to this grid cell from this filament
             itor_per_amp[i] += n * overlap_area / fp.area
 
-    assert np.sum(itor_per_amp) == np.isclose(total_turns, rtol=1e-6, atol=1e-6)
+    assert np.isclose(np.sum(itor_per_amp), total_turns, rtol=1e-6, atol=1e-6)
     itor_per_amp = itor_per_amp.reshape(rmesh.shape)
 
     # Shift the centroid of the current map to match the centroid of the filaments
@@ -276,7 +276,7 @@ def _allocate_current_irregular(
 
     # Current density from current
     jtor_per_amp = itor_per_amp / (dr * dz)
-    assert np.sum(jtor_per_amp) == np.isclose(total_turns / (dr * dz), rtol=1e-6, atol=1e-6)
+    assert  np.isclose(np.sum(jtor_per_amp), total_turns / (dr * dz), rtol=1e-6, atol=1e-6)
 
     return jtor_per_amp
 

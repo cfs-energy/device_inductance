@@ -313,8 +313,8 @@ class DeviceInductance:
             zgrid = np.linspace(zmin, zmax, nz)  # [m]
             # Check that the grid exactly matches the spec
             dr, dz = self.dxgrid
-            assert rgrid[1] - rgrid[0] == np.isclose(dr, rtol=1e-8)
-            assert zgrid[1] - zgrid[0] == np.isclose(dz, rtol=1e-8)
+            assert np.isclose(dr, rgrid[1] - rgrid[0], rtol=1e-8)
+            assert np.isclose(dz, zgrid[1] - zgrid[0], rtol=1e-8)
 
             rmesh, zmesh = np.meshgrid(rgrid, zgrid, indexing="ij")  # [m]
         else:
